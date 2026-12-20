@@ -115,6 +115,11 @@ public class Gala.PanelWindow : ShellWindow, RootTarget {
         this.width = width;
         this.height = height;
         position_window ();
+        if (height == 0) {
+            unmake_exclusive ();
+        } else if (hide_mode == NEVER) {
+            update_strut ();
+        }
     }
 
     public void request_visible_in_multitasking_view () {
@@ -211,7 +216,7 @@ public class Gala.PanelWindow : ShellWindow, RootTarget {
     }
 
     private void update_strut () {
-        if (hide_mode != NEVER) {
+        if (hide_mode != NEVER || height == 0) {
             return;
         }
 
