@@ -8,7 +8,7 @@
 public class Gala.WindowOverview : Root, RootTarget {
     private const int BORDER = 10;
     private const int TOP_GAP = 30;
-    private const int BOTTOM_GAP = 100;
+    private const int BOTTOM_GAP = 30;
 
     public Clutter.Actor? actor { get { return this; } }
     public WindowManager wm { get; construct; }

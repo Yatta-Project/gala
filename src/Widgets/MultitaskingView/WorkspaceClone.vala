@@ -95,12 +95,12 @@ public class Gala.WorkspaceClone : Widget {
     /**
      * The offset of the scaled background to the bottom of the monitor bounds
      */
-    private const int BOTTOM_OFFSET = 100;
+    private const int BOTTOM_OFFSET = 60;
 
     /**
      * The offset of the scaled background to the top of the monitor bounds
      */
-    private const int TOP_OFFSET = 20;
+    private const int TOP_OFFSET = 60;
 
     /**
      * The amount of time a window has to be over the WorkspaceClone while in drag

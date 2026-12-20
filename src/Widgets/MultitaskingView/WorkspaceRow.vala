@@ -51,16 +51,48 @@ public class Gala.WorkspaceRow : Widget {
     private void add_workspace (int index) {
         var workspace = wm.get_display ().get_workspace_manager ().get_workspace_by_index (index);
         insert_child_at_index (new WorkspaceClone (wm, workspace), index);
+        update_order ();
     }
 
     private void remove_workspace (int index) {
-        remove_child (get_child_at_index (index));
+        unowned var manager = wm.get_display ().get_workspace_manager ();
+        Clutter.Actor? target_child = null;
+        for (var child = get_first_child (); child != null; child = child.get_next_sibling ()) {
+            var ws_clone = (WorkspaceClone) child;
+            bool still_exists = false;
+            for (int i = 0; i < manager.n_workspaces; i++) {
+                if (manager.get_workspace_by_index (i) == ws_clone.workspace) {
+                    still_exists = true;
+                    break;
+                }
+            }
+            if (!still_exists) {
+                target_child = child;
+                break;
+            }
+        }
+        if (target_child != null) {
+            remove_child (target_child);
+        } else {
+            var child_at_idx = get_child_at_index (index);
+            if (child_at_idx != null) {
+                remove_child (child_at_idx);
+            }
+        }
+        update_order ();
     }
 
     private void update_order () {
+        var clones = new GLib.List<WorkspaceClone> ();
         for (var child = get_first_child (); child != null; child = child.get_next_sibling ()) {
-            unowned var workspace_clone = (WorkspaceClone) child;
-            set_child_at_index (workspace_clone, workspace_clone.workspace.index ());
+            clones.append ((WorkspaceClone) child);
+        }
+        clones.sort ((a, b) => {
+            return a.workspace.index () - b.workspace.index ();
+        });
+        int idx = 0;
+        foreach (var clone in clones) {
+            set_child_at_index (clone, idx++);
         }
     }
 
